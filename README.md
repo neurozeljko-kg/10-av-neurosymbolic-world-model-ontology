@@ -24,7 +24,7 @@
 
 <br/>
 
-![GraphDB Visual Graph — Scene 01: Hidden VRU Occlusion and RDF 1.2 Sensor Fusion](docs/images/graphdb-scene-01-hidden-vru-rdf12.png)
+![GraphDB Visual Graph — Scene 01: Hidden VRU Occlusion and RDF 1.2 Sensor Fusion](graphdb-scene-01-hidden-vru-rdf12.png)
 
 </div>
 
