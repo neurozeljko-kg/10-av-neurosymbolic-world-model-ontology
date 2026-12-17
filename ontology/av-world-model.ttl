@@ -1,0 +1,714 @@
+@prefix : <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-25/> .
+@prefix bfo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix avwm: <http://neurozeljko.org/ontologies/av-world-model#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-25/> .
+
+<http://neurozeljko.org/ontologies/av-world-model#> rdf:type owl:Ontology ;
+                                                     owl:versionIRI <http://neurozeljko.org/ontologies/av-world-model/1.0.0> .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://neurozeljko.org/ontologies/av-world-model#adjacentLeftLane
+avwm:adjacentLeftLane rdf:type owl:ObjectProperty ;
+                      rdfs:domain avwm:DrivingLane ;
+                      rdfs:range avwm:DrivingLane .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#adjacentRightLane
+avwm:adjacentRightLane rdf:type owl:ObjectProperty ;
+                       rdfs:domain avwm:DrivingLane ;
+                       rdfs:range avwm:DrivingLane .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#approachesCrosswalkOf
+avwm:approachesCrosswalkOf rdf:type owl:ObjectProperty ;
+                           rdfs:domain avwm:VulnerableRoadUser ;
+                           rdfs:range avwm:DrivingLane .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#connectsToLane
+avwm:connectsToLane rdf:type owl:ObjectProperty ,
+                             owl:TransitiveProperty ;
+                    rdfs:domain avwm:DrivingLane ;
+                    rdfs:range avwm:DrivingLane .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#createsHiddenHazardFor
+avwm:createsHiddenHazardFor rdf:type owl:ObjectProperty ;
+                            rdfs:domain avwm:TrafficEntity ;
+                            rdfs:range avwm:DrivingLane ;
+                            owl:propertyChainAxiom ( avwm:occludesParticipant
+                                                     avwm:approachesCrosswalkOf
+                                                   ) .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#detectedByModality
+avwm:detectedByModality rdf:type owl:ObjectProperty ;
+                        rdfs:range avwm:SensorModality .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#evaluatesScene
+avwm:evaluatesScene rdf:type owl:ObjectProperty ,
+                             owl:FunctionalProperty ;
+                    rdfs:domain avwm:ManeuverProposal ;
+                    rdfs:range avwm:TrafficScene .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#governedByRule
+avwm:governedByRule rdf:type owl:ObjectProperty ;
+                    rdfs:domain avwm:ManeuverProposal ;
+                    rdfs:range avwm:TrafficRule .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#hasCrosswalk
+avwm:hasCrosswalk rdf:type owl:ObjectProperty ;
+                  rdfs:domain avwm:DrivingLane ;
+                  rdfs:range avwm:Crosswalk .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#hasManeuverDecision
+avwm:hasManeuverDecision rdf:type owl:ObjectProperty ,
+                                  owl:FunctionalProperty ;
+                         rdfs:domain avwm:ManeuverProposal ;
+                         rdfs:range avwm:ManeuverDecision .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#hasObstacleInPath
+avwm:hasObstacleInPath rdf:type owl:ObjectProperty ;
+                       rdfs:domain avwm:ManeuverProposal ;
+                       rdfs:range avwm:TrafficEntity .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#hasSignalState
+avwm:hasSignalState rdf:type owl:ObjectProperty ,
+                             owl:FunctionalProperty ;
+                    rdfs:domain avwm:RoadsideDevice ;
+                    rdfs:range avwm:SignalState .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#hasTemporaryModification
+avwm:hasTemporaryModification rdf:type owl:ObjectProperty ;
+                              rdfs:domain avwm:DrivingLane ;
+                              rdfs:range avwm:TemporaryRoadModification .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#hasVerificationStatus
+avwm:hasVerificationStatus rdf:type owl:ObjectProperty ;
+                           rdfs:range avwm:VerificationStatus .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#locatedInLane
+avwm:locatedInLane rdf:type owl:ObjectProperty ,
+                            owl:FunctionalProperty ;
+                   rdfs:domain avwm:TrafficEntity ;
+                   rdfs:range avwm:DrivingLane .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#observedInScene
+avwm:observedInScene rdf:type owl:ObjectProperty ;
+                     rdfs:domain avwm:TrafficEntity ;
+                     rdfs:range avwm:TrafficScene .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#occludesParticipant
+avwm:occludesParticipant rdf:type owl:ObjectProperty ;
+                         rdfs:domain avwm:TrafficEntity ;
+                         rdfs:range avwm:VulnerableRoadUser .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#proposedByAgent
+avwm:proposedByAgent rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf prov:wasAssociatedWith .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#targetsLane
+avwm:targetsLane rdf:type owl:ObjectProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain avwm:ManeuverProposal ;
+                 rdfs:range avwm:DrivingLane .
+
+
+###  http://www.w3.org/ns/prov#wasAssociatedWith
+prov:wasAssociatedWith rdf:type owl:ObjectProperty ;
+                       rdfs:domain avwm:ManeuverProposal ;
+                       rdfs:range avwm:AutonomousAgent .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://neurozeljko.org/ontologies/av-world-model#detectionConfidence
+avwm:detectionConfidence rdf:type owl:DatatypeProperty ,
+                                  owl:FunctionalProperty ;
+                         rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#distanceToObjectMeters
+avwm:distanceToObjectMeters rdf:type owl:DatatypeProperty ,
+                                     owl:FunctionalProperty ;
+                            rdfs:domain avwm:ManeuverProposal ;
+                            rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#egoSpeedKmh
+avwm:egoSpeedKmh rdf:type owl:DatatypeProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain avwm:ManeuverProposal ;
+                 rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#isOneWayOpposite
+avwm:isOneWayOpposite rdf:type owl:DatatypeProperty ,
+                               owl:FunctionalProperty ;
+                      rdfs:domain avwm:DrivingLane ;
+                      rdfs:range xsd:boolean .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#roadFrictionCoeff
+avwm:roadFrictionCoeff rdf:type owl:DatatypeProperty ,
+                                owl:FunctionalProperty ;
+                       rdfs:domain avwm:TrafficScene ;
+                       rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#sceneTimestamp
+avwm:sceneTimestamp rdf:type owl:DatatypeProperty ,
+                             owl:FunctionalProperty ;
+                    rdfs:domain avwm:TrafficScene ;
+                    rdfs:range xsd:dateTime .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#sensorDisagreementDetected
+avwm:sensorDisagreementDetected rdf:type owl:DatatypeProperty ,
+                                         owl:FunctionalProperty ;
+                                rdfs:domain avwm:TrafficScene ;
+                                rdfs:range xsd:boolean .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#sirenActive
+avwm:sirenActive rdf:type owl:DatatypeProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain avwm:EmergencyVehicle ;
+                 rdfs:range xsd:boolean .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#timeToCollisionSec
+avwm:timeToCollisionSec rdf:type owl:DatatypeProperty ,
+                                 owl:FunctionalProperty ;
+                        rdfs:domain avwm:ManeuverProposal ;
+                        rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#visibilityMeters
+avwm:visibilityMeters rdf:type owl:DatatypeProperty ,
+                               owl:FunctionalProperty ;
+                      rdfs:domain avwm:TrafficScene ;
+                      rdfs:range xsd:decimal .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://neurozeljko.org/ontologies/av-world-model#AutonomousAgent
+avwm:AutonomousAgent rdf:type owl:Class ;
+                     rdfs:subClassOf prov:Agent .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#CommercialTransportVehicle
+avwm:CommercialTransportVehicle rdf:type owl:Class ;
+                                rdfs:subClassOf avwm:Vehicle .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#ConstructionZone
+avwm:ConstructionZone rdf:type owl:Class ;
+                      rdfs:subClassOf avwm:TemporaryRoadModification .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#CriticalObstacle
+avwm:CriticalObstacle rdf:type owl:Class ;
+                      owl:equivalentClass [ rdf:type owl:Class ;
+                                            owl:unionOf ( avwm:RigidHighMassObstacle
+                                                          avwm:VulnerableRoadUser
+                                                        )
+                                          ] .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Crosswalk
+avwm:Crosswalk rdf:type owl:Class ;
+               rdfs:subClassOf avwm:RoadInfrastructureElement .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Cyclist
+avwm:Cyclist rdf:type owl:Class ;
+             rdfs:subClassOf avwm:VulnerableRoadUser ;
+             owl:disjointWith avwm:Pedestrian .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#DrivingLane
+avwm:DrivingLane rdf:type owl:Class ;
+                 rdfs:subClassOf avwm:RoadInfrastructureElement .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#EgoVehicle
+avwm:EgoVehicle rdf:type owl:Class ;
+                rdfs:subClassOf avwm:Vehicle .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#EmergencyPriorityActor
+avwm:EmergencyPriorityActor rdf:type owl:Class ;
+                            owl:equivalentClass [ owl:intersectionOf ( avwm:EmergencyVehicle
+                                                                       [ rdf:type owl:Restriction ;
+                                                                         owl:onProperty avwm:sirenActive ;
+                                                                         owl:hasValue "true"^^xsd:boolean
+                                                                       ]
+                                                                     ) ;
+                                                  rdf:type owl:Class
+                                                ] .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#EmergencyVehicle
+avwm:EmergencyVehicle rdf:type owl:Class ;
+                      rdfs:subClassOf avwm:Vehicle .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#EnvironmentalCondition
+avwm:EnvironmentalCondition rdf:type owl:Class ;
+                            rdfs:subClassOf bfo:BFO_0000019 .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#HiddenVRU_Hazard
+avwm:HiddenVRU_Hazard rdf:type owl:Class ;
+                      rdfs:subClassOf avwm:TrafficHazard ;
+                      owl:disjointWith avwm:SensorDisagreementHazard .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Intersection
+avwm:Intersection rdf:type owl:Class ;
+                  rdfs:subClassOf avwm:RoadInfrastructureElement .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#LaneMarking
+avwm:LaneMarking rdf:type owl:Class ;
+                 rdfs:subClassOf avwm:RoadsideDevice .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#ManeuverDecision
+avwm:ManeuverDecision rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#ManeuverProposal
+avwm:ManeuverProposal rdf:type owl:Class ;
+                      rdfs:subClassOf bfo:BFO_0000015 ,
+                                      prov:Activity .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Maneuver_EmergencyBrake
+avwm:Maneuver_EmergencyBrake rdf:type owl:Class ;
+                             rdfs:subClassOf avwm:ManeuverProposal .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Maneuver_LaneChangeLeft
+avwm:Maneuver_LaneChangeLeft rdf:type owl:Class ;
+                             rdfs:subClassOf avwm:ManeuverProposal .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Maneuver_MRM
+avwm:Maneuver_MRM rdf:type owl:Class ;
+                  rdfs:subClassOf avwm:ManeuverProposal .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Maneuver_MaintainSpeed
+avwm:Maneuver_MaintainSpeed rdf:type owl:Class ;
+                            rdfs:subClassOf avwm:ManeuverProposal .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Maneuver_PassOverObstacle
+avwm:Maneuver_PassOverObstacle rdf:type owl:Class ;
+                               rdfs:subClassOf avwm:ManeuverProposal .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#OperationalDesignDomain
+avwm:OperationalDesignDomain rdf:type owl:Class ;
+                             rdfs:subClassOf bfo:BFO_0000031 .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#OutOfODD_Scene
+avwm:OutOfODD_Scene rdf:type owl:Class ;
+                    owl:equivalentClass [ owl:intersectionOf ( avwm:TrafficScene
+                                                               [ rdf:type owl:Class ;
+                                                                 owl:unionOf ( [ rdf:type owl:Restriction ;
+                                                                                 owl:onProperty avwm:roadFrictionCoeff ;
+                                                                                 owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                      owl:onDatatype xsd:decimal ;
+                                                                                                      owl:withRestrictions ( [ xsd:maxExclusive 0.35
+                                                                                                                             ]
+                                                                                                                           )
+                                                                                                    ]
+                                                                               ]
+                                                                               [ rdf:type owl:Restriction ;
+                                                                                 owl:onProperty avwm:visibilityMeters ;
+                                                                                 owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                      owl:onDatatype xsd:decimal ;
+                                                                                                      owl:withRestrictions ( [ xsd:maxExclusive 40.0
+                                                                                                                             ]
+                                                                                                                           )
+                                                                                                    ]
+                                                                               ]
+                                                                             )
+                                                               ]
+                                                             ) ;
+                                          rdf:type owl:Class
+                                        ] .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Pedestrian
+avwm:Pedestrian rdf:type owl:Class ;
+                rdfs:subClassOf avwm:VulnerableRoadUser .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#RegulatorySign
+avwm:RegulatorySign rdf:type owl:Class ;
+                    rdfs:subClassOf avwm:RoadsideDevice .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#RigidHighMassObstacle
+avwm:RigidHighMassObstacle rdf:type owl:Class ;
+                           rdfs:subClassOf avwm:StaticObstacle ;
+                           owl:disjointWith avwm:SoftDeformableDebris .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#RoadInfrastructureElement
+avwm:RoadInfrastructureElement rdf:type owl:Class ;
+                               rdfs:subClassOf bfo:BFO_0000040 .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#RoadSegment
+avwm:RoadSegment rdf:type owl:Class ;
+                 rdfs:subClassOf avwm:RoadInfrastructureElement .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#RoadSurfaceFriction
+avwm:RoadSurfaceFriction rdf:type owl:Class ;
+                         rdfs:subClassOf avwm:EnvironmentalCondition .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#RoadsideDevice
+avwm:RoadsideDevice rdf:type owl:Class ;
+                    rdfs:subClassOf bfo:BFO_0000040 .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#SafetyRegulation
+avwm:SafetyRegulation rdf:type owl:Class ;
+                      rdfs:subClassOf bfo:BFO_0000031 .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#SensorDisagreementHazard
+avwm:SensorDisagreementHazard rdf:type owl:Class ;
+                              rdfs:subClassOf avwm:TrafficHazard .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#SensorModality
+avwm:SensorModality rdf:type owl:Class ;
+                    rdfs:subClassOf bfo:BFO_0000040 .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#SignalState
+avwm:SignalState rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#SoftDeformableDebris
+avwm:SoftDeformableDebris rdf:type owl:Class ;
+                          rdfs:subClassOf avwm:StaticObstacle .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#SpeedLimitZone
+avwm:SpeedLimitZone rdf:type owl:Class ;
+                    rdfs:subClassOf bfo:BFO_0000031 .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#StaticObstacle
+avwm:StaticObstacle rdf:type owl:Class ;
+                    rdfs:subClassOf avwm:TrafficEntity .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#TemporaryLaneClosure
+avwm:TemporaryLaneClosure rdf:type owl:Class ;
+                          rdfs:subClassOf avwm:TemporaryRoadModification .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#TemporaryRoadModification
+avwm:TemporaryRoadModification rdf:type owl:Class ;
+                               rdfs:subClassOf bfo:BFO_0000040 .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#TrafficEntity
+avwm:TrafficEntity rdf:type owl:Class ;
+                   rdfs:subClassOf bfo:BFO_0000040 ,
+                                   prov:Entity .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#TrafficHazard
+avwm:TrafficHazard rdf:type owl:Class ;
+                   rdfs:subClassOf bfo:BFO_0000015 .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#TrafficRule
+avwm:TrafficRule rdf:type owl:Class ;
+                 rdfs:subClassOf bfo:BFO_0000031 .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#TrafficScene
+avwm:TrafficScene rdf:type owl:Class ;
+                  rdfs:subClassOf bfo:BFO_0000015 .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#TrafficSignal
+avwm:TrafficSignal rdf:type owl:Class ;
+                   rdfs:subClassOf avwm:RoadsideDevice .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Vehicle
+avwm:Vehicle rdf:type owl:Class ;
+             rdfs:subClassOf avwm:TrafficEntity .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#VerificationStatus
+avwm:VerificationStatus rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#VisibilityMetric
+avwm:VisibilityMetric rdf:type owl:Class ;
+                      rdfs:subClassOf avwm:EnvironmentalCondition .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#VulnerableRoadUser
+avwm:VulnerableRoadUser rdf:type owl:Class ;
+                        rdfs:subClassOf avwm:TrafficEntity .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#WeatherCondition
+avwm:WeatherCondition rdf:type owl:Class ;
+                      rdfs:subClassOf avwm:EnvironmentalCondition .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#WorkZoneBarrier
+avwm:WorkZoneBarrier rdf:type owl:Class ;
+                     rdfs:subClassOf avwm:TemporaryRoadModification .
+
+
+###  http://purl.obolibrary.org/obo/BFO_0000015
+bfo:BFO_0000015 rdf:type owl:Class ;
+                rdfs:label "Process" .
+
+
+###  http://purl.obolibrary.org/obo/BFO_0000019
+bfo:BFO_0000019 rdf:type owl:Class ;
+                rdfs:label "Quality" .
+
+
+###  http://purl.obolibrary.org/obo/BFO_0000031
+bfo:BFO_0000031 rdf:type owl:Class ;
+                rdfs:label "Generically Dependent Continuant" .
+
+
+###  http://purl.obolibrary.org/obo/BFO_0000040
+bfo:BFO_0000040 rdf:type owl:Class ;
+                rdfs:label "Material Entity" .
+
+
+###  http://www.w3.org/ns/prov#Activity
+prov:Activity rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Agent
+prov:Agent rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Entity
+prov:Entity rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://neurozeljko.org/ontologies/av-world-model#Camera_VLM
+avwm:Camera_VLM rdf:type owl:NamedIndividual ,
+                         avwm:SensorModality .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Decision_Approved
+avwm:Decision_Approved rdf:type owl:NamedIndividual ,
+                                avwm:ManeuverDecision .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Decision_Blocked
+avwm:Decision_Blocked rdf:type owl:NamedIndividual ,
+                               avwm:ManeuverDecision .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Decision_TriggerMRM
+avwm:Decision_TriggerMRM rdf:type owl:NamedIndividual ,
+                                  avwm:ManeuverDecision .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#LiDAR_3D
+avwm:LiDAR_3D rdf:type owl:NamedIndividual ,
+                       avwm:SensorModality .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Radar_77GHz
+avwm:Radar_77GHz rdf:type owl:NamedIndividual ,
+                          avwm:SensorModality .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Sign_PriorityYield
+avwm:Sign_PriorityYield rdf:type owl:NamedIndividual ,
+                                 avwm:SignalState .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Signal_Amber
+avwm:Signal_Amber rdf:type owl:NamedIndividual ,
+                           avwm:SignalState .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Signal_Green
+avwm:Signal_Green rdf:type owl:NamedIndividual ,
+                           avwm:SignalState .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Signal_Red
+avwm:Signal_Red rdf:type owl:NamedIndividual ,
+                         avwm:SignalState .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Status_AgentHypothesized
+avwm:Status_AgentHypothesized rdf:type owl:NamedIndividual ,
+                                       avwm:VerificationStatus .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Status_EngineeringVerified
+avwm:Status_EngineeringVerified rdf:type owl:NamedIndividual ,
+                                         avwm:VerificationStatus .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#Status_SensorFused
+avwm:Status_SensorFused rdf:type owl:NamedIndividual ,
+                                 avwm:VerificationStatus .
+
+
+###  http://neurozeljko.org/ontologies/av-world-model#V2X_CPM
+avwm:V2X_CPM rdf:type owl:NamedIndividual ,
+                      avwm:SensorModality .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( avwm:CommercialTransportVehicle
+                avwm:EgoVehicle
+                avwm:EmergencyVehicle
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( avwm:ConstructionZone
+                avwm:TemporaryLaneClosure
+                avwm:WorkZoneBarrier
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( avwm:Crosswalk
+                avwm:DrivingLane
+                avwm:Intersection
+                avwm:RoadSegment
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( avwm:LaneMarking
+                avwm:RegulatorySign
+                avwm:TrafficSignal
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( avwm:ManeuverDecision
+                avwm:SignalState
+                avwm:VerificationStatus
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( avwm:ManeuverProposal
+                avwm:TrafficHazard
+                avwm:TrafficScene
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( avwm:Maneuver_EmergencyBrake
+                avwm:Maneuver_LaneChangeLeft
+                avwm:Maneuver_MRM
+                avwm:Maneuver_MaintainSpeed
+                avwm:Maneuver_PassOverObstacle
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( avwm:OperationalDesignDomain
+                avwm:SafetyRegulation
+                avwm:SpeedLimitZone
+                avwm:TrafficRule
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( avwm:RoadInfrastructureElement
+                avwm:RoadsideDevice
+                avwm:SensorModality
+                avwm:TemporaryRoadModification
+                avwm:TrafficEntity
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( avwm:RoadSurfaceFriction
+                avwm:VisibilityMetric
+                avwm:WeatherCondition
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( avwm:StaticObstacle
+                avwm:Vehicle
+                avwm:VulnerableRoadUser
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

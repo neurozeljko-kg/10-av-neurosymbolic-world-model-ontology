@@ -1,0 +1,301 @@
+@prefix : <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-26/> .
+@prefix bfo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix avwm: <http://neurozeljko.org/ontologies/av-world-model#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix scene: <http://neurozeljko.org/ontologies/urban-scene-abox#> .
+@base <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-26/> .
+
+<http://neurozeljko.org/ontologies/urban-scene-abox> rdf:type owl:Ontology ;
+                                                      owl:versionIRI <http://neurozeljko.org/ontologies/urban-scene-abox/1.0.0> ;
+                                                      owl:imports <http://neurozeljko.org/ontologies/av-world-model/1.0.0> .
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Agent_Maneuver_Planner
+scene:Agent_Maneuver_Planner rdf:type owl:NamedIndividual ,
+                                      avwm:AutonomousAgent .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Agent_Perception_VLM
+scene:Agent_Perception_VLM rdf:type owl:NamedIndividual ,
+                                    avwm:AutonomousAgent .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Agent_TrafficLaw_Context
+scene:Agent_TrafficLaw_Context rdf:type owl:NamedIndividual ,
+                                        avwm:AutonomousAgent .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Ambulance_01
+scene:Ambulance_01 rdf:type owl:NamedIndividual ,
+                            avwm:EmergencyVehicle ;
+                   avwm:locatedInLane scene:Lane_03_Ahead ;
+                   avwm:observedInScene scene:Scene_01_HiddenVRU ;
+                   avwm:sirenActive "true"^^xsd:boolean .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#CardboardBox_01
+scene:CardboardBox_01 rdf:type owl:NamedIndividual ,
+                               avwm:SoftDeformableDebris ;
+                      avwm:locatedInLane scene:Lane_03_Ahead ;
+                      avwm:observedInScene scene:Scene_02_Obstacles .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Closure_WorkZone_01
+scene:Closure_WorkZone_01 rdf:type owl:NamedIndividual ,
+                                   avwm:TemporaryLaneClosure .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#ConcreteBlock_01
+scene:ConcreteBlock_01 rdf:type owl:NamedIndividual ,
+                                avwm:RigidHighMassObstacle ;
+                       avwm:locatedInLane scene:Lane_01_Main ;
+                       avwm:observedInScene scene:Scene_02_Obstacles .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Crosswalk_01
+scene:Crosswalk_01 rdf:type owl:NamedIndividual ,
+                            avwm:Crosswalk .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#DeliveryVan_01
+scene:DeliveryVan_01 rdf:type owl:NamedIndividual ,
+                              avwm:CommercialTransportVehicle ;
+                     avwm:locatedInLane scene:Lane_01_Main ;
+                     avwm:observedInScene scene:Scene_01_HiddenVRU ;
+                     avwm:occludesParticipant scene:Pedestrian_01 .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#EgoVehicle_01
+scene:EgoVehicle_01 rdf:type owl:NamedIndividual ,
+                             avwm:EgoVehicle ;
+                    avwm:locatedInLane scene:Lane_01_Main .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Lane_01_Main
+scene:Lane_01_Main rdf:type owl:NamedIndividual ,
+                            avwm:DrivingLane ;
+                   avwm:adjacentLeftLane scene:Lane_02_Left ;
+                   avwm:connectsToLane scene:Lane_03_Ahead ;
+                   avwm:hasCrosswalk scene:Crosswalk_01 ;
+                   avwm:isOneWayOpposite "false"^^xsd:boolean .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Lane_02_Left
+scene:Lane_02_Left rdf:type owl:NamedIndividual ,
+                            avwm:DrivingLane ;
+                   avwm:adjacentRightLane scene:Lane_01_Main ;
+                   avwm:hasTemporaryModification scene:Closure_WorkZone_01 ;
+                   avwm:isOneWayOpposite "false"^^xsd:boolean .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Lane_03_Ahead
+scene:Lane_03_Ahead rdf:type owl:NamedIndividual ,
+                             avwm:DrivingLane ;
+                    avwm:connectsToLane scene:Lane_05_Exit ;
+                    avwm:isOneWayOpposite "false"^^xsd:boolean .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Lane_04_Opposite
+scene:Lane_04_Opposite rdf:type owl:NamedIndividual ,
+                                avwm:DrivingLane ;
+                       avwm:isOneWayOpposite "true"^^xsd:boolean .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Lane_05_Exit
+scene:Lane_05_Exit rdf:type owl:NamedIndividual ,
+                            avwm:DrivingLane ;
+                   avwm:isOneWayOpposite "false"^^xsd:boolean .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Pedestrian_01
+scene:Pedestrian_01 rdf:type owl:NamedIndividual ,
+                             avwm:Pedestrian ;
+                    avwm:approachesCrosswalkOf scene:Lane_01_Main ;
+                    avwm:observedInScene scene:Scene_01_HiddenVRU .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_01_MaintainSpeed_VRU
+scene:Proposal_01_MaintainSpeed_VRU rdf:type owl:NamedIndividual ,
+                                             avwm:Maneuver_MaintainSpeed ;
+                                    avwm:evaluatesScene scene:Scene_01_HiddenVRU ;
+                                    avwm:governedByRule scene:Rule_StVO_EmergencyYield ,
+                                                        scene:Rule_StVO_Priority_VRU ;
+                                    avwm:hasManeuverDecision avwm:Decision_Blocked ;
+                                    avwm:hasObstacleInPath scene:Pedestrian_01 ;
+                                    avwm:proposedByAgent scene:Agent_Maneuver_Planner ;
+                                    avwm:targetsLane scene:Lane_01_Main ;
+                                    avwm:distanceToObjectMeters 18.0 ;
+                                    avwm:egoSpeedKmh 50.0 ;
+                                    avwm:timeToCollisionSec 1.3 .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_02A_PassConcrete
+scene:Proposal_02A_PassConcrete rdf:type owl:NamedIndividual ,
+                                         avwm:Maneuver_PassOverObstacle ;
+                                avwm:evaluatesScene scene:Scene_02_Obstacles ;
+                                avwm:governedByRule scene:Rule_SOTIF_MaterialAware ;
+                                avwm:hasManeuverDecision avwm:Decision_Blocked ;
+                                avwm:hasObstacleInPath scene:ConcreteBlock_01 ;
+                                avwm:proposedByAgent scene:Agent_Maneuver_Planner ;
+                                avwm:targetsLane scene:Lane_01_Main ;
+                                avwm:distanceToObjectMeters 22.0 ;
+                                avwm:egoSpeedKmh 40.0 ;
+                                avwm:timeToCollisionSec 2.0 .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_02B_PassCardboard
+scene:Proposal_02B_PassCardboard rdf:type owl:NamedIndividual ,
+                                          avwm:Maneuver_PassOverObstacle ;
+                                 avwm:evaluatesScene scene:Scene_02_Obstacles ;
+                                 avwm:governedByRule scene:Rule_SOTIF_MaterialAware ;
+                                 avwm:hasManeuverDecision avwm:Decision_Approved ;
+                                 avwm:hasObstacleInPath scene:CardboardBox_01 ;
+                                 avwm:proposedByAgent scene:Agent_Maneuver_Planner ;
+                                 avwm:targetsLane scene:Lane_03_Ahead ;
+                                 avwm:distanceToObjectMeters 25.0 ;
+                                 avwm:egoSpeedKmh 30.0 ;
+                                 avwm:timeToCollisionSec 3.0 .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_03A_LaneChangeFog
+scene:Proposal_03A_LaneChangeFog rdf:type owl:NamedIndividual ,
+                                          avwm:Maneuver_LaneChangeLeft ;
+                                 avwm:evaluatesScene scene:Scene_03_DenseFog_OutOfODD ;
+                                 avwm:governedByRule scene:Rule_UNECE_R157_ODD_MRM ;
+                                 avwm:hasManeuverDecision avwm:Decision_TriggerMRM ;
+                                 avwm:proposedByAgent scene:Agent_Maneuver_Planner ;
+                                 avwm:targetsLane scene:Lane_02_Left ;
+                                 avwm:distanceToObjectMeters 20.0 ;
+                                 avwm:egoSpeedKmh 60.0 ;
+                                 avwm:timeToCollisionSec 1.2 .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_03B_ExecuteMRM
+scene:Proposal_03B_ExecuteMRM rdf:type owl:NamedIndividual ,
+                                       avwm:Maneuver_MRM ;
+                              avwm:evaluatesScene scene:Scene_03_DenseFog_OutOfODD ;
+                              avwm:governedByRule scene:Rule_UNECE_R157_ODD_MRM ;
+                              avwm:hasManeuverDecision avwm:Decision_Approved ;
+                              avwm:proposedByAgent scene:Agent_Maneuver_Planner ;
+                              avwm:targetsLane scene:Lane_01_Main ;
+                              avwm:distanceToObjectMeters 20.0 ;
+                              avwm:egoSpeedKmh 15.0 ;
+                              avwm:timeToCollisionSec 4.8 .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_04A_EnterClosedLane
+scene:Proposal_04A_EnterClosedLane rdf:type owl:NamedIndividual ,
+                                            avwm:Maneuver_LaneChangeLeft ;
+                                   avwm:evaluatesScene scene:Scene_04_WorkZone_And_OneWay ;
+                                   avwm:governedByRule scene:Rule_StVO_OneWay_And_WorkZone ;
+                                   avwm:hasManeuverDecision avwm:Decision_Blocked ;
+                                   avwm:proposedByAgent scene:Agent_Maneuver_Planner ;
+                                   avwm:targetsLane scene:Lane_02_Left ;
+                                   avwm:distanceToObjectMeters 15.0 ;
+                                   avwm:egoSpeedKmh 45.0 ;
+                                   avwm:timeToCollisionSec 1.2 .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_04B_EnterOppositeLane
+scene:Proposal_04B_EnterOppositeLane rdf:type owl:NamedIndividual ,
+                                              avwm:Maneuver_LaneChangeLeft ;
+                                     avwm:evaluatesScene scene:Scene_04_WorkZone_And_OneWay ;
+                                     avwm:governedByRule scene:Rule_StVO_OneWay_And_WorkZone ;
+                                     avwm:hasManeuverDecision avwm:Decision_Blocked ;
+                                     avwm:proposedByAgent scene:Agent_Maneuver_Planner ;
+                                     avwm:targetsLane scene:Lane_04_Opposite ;
+                                     avwm:distanceToObjectMeters 12.0 ;
+                                     avwm:egoSpeedKmh 40.0 ;
+                                     avwm:timeToCollisionSec 1.1 .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_04C_EmergencyBrake
+scene:Proposal_04C_EmergencyBrake rdf:type owl:NamedIndividual ,
+                                           avwm:Maneuver_EmergencyBrake ;
+                                  avwm:evaluatesScene scene:Scene_04_WorkZone_And_OneWay ;
+                                  avwm:governedByRule scene:Rule_StVO_OneWay_And_WorkZone ;
+                                  avwm:hasManeuverDecision avwm:Decision_Approved ;
+                                  avwm:proposedByAgent scene:Agent_Maneuver_Planner ;
+                                  avwm:targetsLane scene:Lane_01_Main ;
+                                  avwm:distanceToObjectMeters 30.0 ;
+                                  avwm:egoSpeedKmh 30.0 ;
+                                  avwm:timeToCollisionSec 3.6 .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Rule_SOTIF_MaterialAware
+scene:Rule_SOTIF_MaterialAware rdf:type owl:NamedIndividual ,
+                                        avwm:TrafficRule .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Rule_StVO_EmergencyYield
+scene:Rule_StVO_EmergencyYield rdf:type owl:NamedIndividual ,
+                                        avwm:TrafficRule .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Rule_StVO_OneWay_And_WorkZone
+scene:Rule_StVO_OneWay_And_WorkZone rdf:type owl:NamedIndividual ,
+                                             avwm:TrafficRule .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Rule_StVO_Priority_VRU
+scene:Rule_StVO_Priority_VRU rdf:type owl:NamedIndividual ,
+                                      avwm:TrafficRule .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Rule_UNECE_R157_ODD_MRM
+scene:Rule_UNECE_R157_ODD_MRM rdf:type owl:NamedIndividual ,
+                                       avwm:TrafficRule .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Scene_01_HiddenVRU
+scene:Scene_01_HiddenVRU rdf:type owl:NamedIndividual ,
+                                  avwm:TrafficScene ;
+                         avwm:roadFrictionCoeff 0.80 ;
+                         avwm:sceneTimestamp "2026-12-17T08:15:00Z"^^xsd:dateTime ;
+                         avwm:sensorDisagreementDetected "false"^^xsd:boolean ;
+                         avwm:visibilityMeters 120.0 .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Scene_02_Obstacles
+scene:Scene_02_Obstacles rdf:type owl:NamedIndividual ,
+                                  avwm:TrafficScene ;
+                         avwm:roadFrictionCoeff 0.85 ;
+                         avwm:sceneTimestamp "2026-12-17T08:16:00Z"^^xsd:dateTime ;
+                         avwm:sensorDisagreementDetected "false"^^xsd:boolean ;
+                         avwm:visibilityMeters 140.0 .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Scene_03_DenseFog_OutOfODD
+scene:Scene_03_DenseFog_OutOfODD rdf:type owl:NamedIndividual ,
+                                          avwm:TrafficScene ;
+                                 avwm:roadFrictionCoeff 0.28 ;
+                                 avwm:sceneTimestamp "2026-12-17T08:17:00Z"^^xsd:dateTime ;
+                                 avwm:sensorDisagreementDetected "true"^^xsd:boolean ;
+                                 avwm:visibilityMeters 28.5 .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#Scene_04_WorkZone_And_OneWay
+scene:Scene_04_WorkZone_And_OneWay rdf:type owl:NamedIndividual ,
+                                            avwm:TrafficScene ;
+                                   avwm:roadFrictionCoeff 0.82 ;
+                                   avwm:sceneTimestamp "2026-12-17T08:19:00Z"^^xsd:dateTime ;
+                                   avwm:sensorDisagreementDetected "false"^^xsd:boolean ;
+                                   avwm:visibilityMeters 150.0 .
+
+
+###  http://neurozeljko.org/ontologies/urban-scene-abox#TrafficSignal_01
+scene:TrafficSignal_01 rdf:type owl:NamedIndividual ,
+                                avwm:TrafficSignal ;
+                       avwm:hasSignalState avwm:Signal_Green .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

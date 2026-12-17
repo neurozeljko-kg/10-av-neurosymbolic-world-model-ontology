@@ -1,0 +1,39 @@
+PREFIX avwm: <http://neurozeljko.org/ontologies/av-world-model#>
+PREFIX scene: <http://neurozeljko.org/ontologies/urban-scene-abox#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?scene ?proposal ?proposalType ?targetLane ?riskType ?sourceEntity ?decision ?agent
+WHERE {
+    ?proposal a avwm:ManeuverProposal ;
+              a ?proposalType ;
+              avwm:evaluatesScene ?scene ;
+              avwm:targetsLane ?targetLane ;
+              avwm:hasManeuverDecision ?decision ;
+              avwm:proposedByAgent ?agent .
+
+    ?proposalType rdfs:subClassOf* avwm:ManeuverProposal .
+    FILTER (?proposalType != avwm:ManeuverProposal)
+
+    FILTER NOT EXISTS { ?proposal a avwm:Maneuver_MRM . }
+    FILTER NOT EXISTS { ?proposal a avwm:Maneuver_EmergencyBrake . }
+
+    {
+        ?proposal avwm:hasObstacleInPath ?sourceEntity .
+        ?sourceEntity a/rdfs:subClassOf* avwm:VulnerableRoadUser .
+        BIND ("DirectVRU_InPath" AS ?riskType)
+    }
+    UNION
+    {
+        ?sourceEntity a/rdfs:subClassOf* avwm:EmergencyVehicle ;
+                      avwm:observedInScene ?scene ;
+                      avwm:sirenActive true .
+        BIND ("EmergencyVehicle_ActiveSiren" AS ?riskType)
+    }
+    UNION
+    {
+        ?sourceEntity avwm:observedInScene ?scene ;
+                      (avwm:createsHiddenHazardFor | (avwm:occludesParticipant / avwm:approachesCrosswalkOf)) ?targetLane .
+        BIND ("HiddenVRU_OcclusionChain" AS ?riskType)
+    }
+}
+ORDER BY ?scene ?proposal ?riskType

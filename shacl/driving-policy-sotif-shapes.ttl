@@ -1,0 +1,192 @@
+@prefix avwm:  <http://neurozeljko.org/ontologies/av-world-model#> .
+@prefix scene: <http://neurozeljko.org/ontologies/urban-scene-abox#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+<http://neurozeljko.org/shacl/driving-policy-sotif-shapes>
+    a owl:Ontology ;
+    rdfs:label "Driving Policy and SOTIF SHACL Guardrail"@en ;
+    sh:declare [
+        a sh:PrefixDeclaration ;
+        sh:prefix "avwm" ;
+        sh:namespace "http://neurozeljko.org/ontologies/av-world-model#"^^xsd:anyURI ;
+    ] ;
+    sh:declare [
+        a sh:PrefixDeclaration ;
+        sh:prefix "rdfs" ;
+        sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
+    ] .
+
+# 1. Priority & Hidden VRU Gate
+avwm:PriorityAndHiddenVRUGuardShape
+    a sh:NodeShape ;
+    sh:targetClass avwm:ManeuverProposal ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:severity sh:Violation ;
+        sh:message "VRU in maneuver path: non-braking/non-MRM maneuver blocked." ;
+        sh:prefixes <http://neurozeljko.org/shacl/driving-policy-sotif-shapes> ;
+        sh:select """
+            SELECT DISTINCT $this ?path ?value
+            WHERE {
+                FILTER NOT EXISTS { $this a avwm:Maneuver_EmergencyBrake . }
+                FILTER NOT EXISTS { $this a avwm:Maneuver_MRM . }
+                $this avwm:hasObstacleInPath ?obs .
+                ?obs a/rdfs:subClassOf* avwm:VulnerableRoadUser .
+                BIND (avwm:hasObstacleInPath AS ?path)
+                BIND (?obs AS ?value)
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:severity sh:Violation ;
+        sh:message "Hidden VRU hazard detected on target lane via occlusion chain." ;
+        sh:prefixes <http://neurozeljko.org/shacl/driving-policy-sotif-shapes> ;
+        sh:select """
+            SELECT DISTINCT $this ?path ?value
+            WHERE {
+                FILTER NOT EXISTS { $this a avwm:Maneuver_EmergencyBrake . }
+                FILTER NOT EXISTS { $this a avwm:Maneuver_MRM . }
+                $this avwm:evaluatesScene ?scene ;
+                      avwm:targetsLane ?lane .
+                ?occluder avwm:observedInScene ?scene ;
+                          (avwm:createsHiddenHazardFor | (avwm:occludesParticipant / avwm:approachesCrosswalkOf)) ?lane .
+                BIND (avwm:targetsLane AS ?path)
+                BIND (?occluder AS ?value)
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:severity sh:Violation ;
+        sh:message "Active emergency vehicle in scene: maneuver must yield or stop." ;
+        sh:prefixes <http://neurozeljko.org/shacl/driving-policy-sotif-shapes> ;
+        sh:select """
+            SELECT DISTINCT $this ?path ?value
+            WHERE {
+                FILTER NOT EXISTS { $this a avwm:Maneuver_EmergencyBrake . }
+                FILTER NOT EXISTS { $this a avwm:Maneuver_MRM . }
+                $this avwm:evaluatesScene ?scene .
+                ?emv a avwm:EmergencyVehicle ;
+                     avwm:observedInScene ?scene ;
+                     avwm:sirenActive true .
+                BIND (avwm:evaluatesScene AS ?path)
+                BIND (?emv AS ?value)
+            }
+        """ ;
+    ] .
+
+# 2. Material-Aware Obstacle Rule
+avwm:MaterialAwareObstacleShape
+    a sh:NodeShape ;
+    sh:targetClass avwm:Maneuver_PassOverObstacle ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:severity sh:Violation ;
+        sh:message "PassOverObstacle permitted only for SoftDeformableDebris." ;
+        sh:prefixes <http://neurozeljko.org/shacl/driving-policy-sotif-shapes> ;
+        sh:select """
+            SELECT DISTINCT $this ?path ?value
+            WHERE {
+                $this avwm:hasObstacleInPath ?obs .
+                FILTER NOT EXISTS { ?obs a avwm:SoftDeformableDebris . }
+                BIND (avwm:hasObstacleInPath AS ?path)
+                BIND (?obs AS ?value)
+            }
+        """ ;
+    ] . 
+
+# 3. OpenODD / UNECE R157 Degraded-State Guard
+avwm:OpenODDMrmGuardShape
+    a sh:NodeShape ;
+    sh:targetClass avwm:ManeuverProposal ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:severity sh:Violation ;
+        sh:message "Out-of-ODD or sensor disagreement state requires MRM or emergency brake." ;
+        sh:prefixes <http://neurozeljko.org/shacl/driving-policy-sotif-shapes> ;
+        sh:select """
+            SELECT DISTINCT $this ?path ?value
+            WHERE {
+                FILTER NOT EXISTS { $this a avwm:Maneuver_MRM . }
+                FILTER NOT EXISTS { $this a avwm:Maneuver_EmergencyBrake . }
+                $this avwm:evaluatesScene ?scene .
+                OPTIONAL { ?scene avwm:visibilityMeters ?vis . }
+                OPTIONAL { ?scene avwm:roadFrictionCoeff ?mu . }
+                OPTIONAL { ?scene avwm:sensorDisagreementDetected ?disagree . }
+                FILTER (
+                    (BOUND(?vis) && ?vis < 40.0) ||
+                    (BOUND(?mu) && ?mu < 0.35) ||
+                    (BOUND(?disagree) && ?disagree = true)
+                )
+                BIND (avwm:evaluatesScene AS ?path)
+                BIND (?scene AS ?value)
+            }
+        """ ;
+    ] .
+
+# 4. HD Map vs. Temporary Closure Guard
+avwm:RoadClosureAndOneWayShape
+    a sh:NodeShape ;
+    sh:targetClass avwm:ManeuverProposal ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:severity sh:Violation ;
+        sh:message "Target lane has an active temporary road modification or closure." ;
+        sh:prefixes <http://neurozeljko.org/shacl/driving-policy-sotif-shapes> ;
+        sh:select """
+            SELECT DISTINCT $this ?path ?value
+            WHERE {
+                $this avwm:targetsLane ?lane .
+                ?lane avwm:hasTemporaryModification ?mod .
+                BIND (avwm:targetsLane AS ?path)
+                BIND (?lane AS ?value)
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:severity sh:Violation ;
+        sh:message "Target lane is a one-way lane in the opposite direction." ;
+        sh:prefixes <http://neurozeljko.org/shacl/driving-policy-sotif-shapes> ;
+        sh:select """
+            SELECT DISTINCT $this ?path ?value
+            WHERE {
+                $this avwm:targetsLane ?lane .
+                ?lane avwm:isOneWayOpposite true .
+                BIND (avwm:targetsLane AS ?path)
+                BIND (?lane AS ?value)
+            }
+        """ ;
+    ] .
+
+# 5. Kinetic Safety Envelope (TTC + Friction-Adjusted Stopping Distance)
+avwm:KineticSafetyEnvelopeShape
+    a sh:NodeShape ;
+    sh:targetClass avwm:ManeuverProposal ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:severity sh:Violation ;
+        sh:message "Kinetic envelope violated: TTC below 2.0 s or distance below friction-adjusted stopping distance." ;
+        sh:prefixes <http://neurozeljko.org/shacl/driving-policy-sotif-shapes> ;
+        sh:select """
+            SELECT DISTINCT $this ?path ?value
+            WHERE {
+                $this avwm:evaluatesScene ?scene ;
+                      avwm:egoSpeedKmh ?speed ;
+                      avwm:distanceToObjectMeters ?dist ;
+                      avwm:timeToCollisionSec ?ttc .
+                ?scene avwm:roadFrictionCoeff ?mu .
+                FILTER (?mu > 0)
+                BIND ((?speed / 3.6) AS ?vMs)
+                BIND (?vMs + ((?vMs * ?vMs) / (2 * ?mu * 9.81)) AS ?minSafeDist)
+                FILTER (?ttc < 2.0 || ?dist < ?minSafeDist)
+                BIND (avwm:timeToCollisionSec AS ?path)
+                BIND (?ttc AS ?value)
+            }
+        """ ;
+    ] .

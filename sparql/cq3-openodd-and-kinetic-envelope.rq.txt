@@ -1,0 +1,37 @@
+PREFIX avwm:  <http://neurozeljko.org/ontologies/av-world-model#>
+PREFIX scene: <http://neurozeljko.org/ontologies/urban-scene-abox#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?scene ?proposal ?proposalType ?oddStatus ?vis ?mu ?speed ?dist ?minSafeDistMeters ?ttc ?kineticViolation ?decision
+WHERE {
+    ?proposal a ?proposalType ;
+              avwm:evaluatesScene ?scene ;
+              avwm:egoSpeedKmh ?speed ;
+              avwm:distanceToObjectMeters ?dist ;
+              avwm:timeToCollisionSec ?ttc ;
+              avwm:hasManeuverDecision ?decision .
+    ?proposalType rdfs:subClassOf+ avwm:ManeuverProposal .
+    FILTER (?proposalType != avwm:ManeuverProposal)
+
+    ?scene avwm:visibilityMeters ?vis ;
+           avwm:roadFrictionCoeff ?mu ;
+           avwm:sensorDisagreementDetected ?disagree .
+    FILTER (?mu > 0)
+
+    BIND ((?speed / 3.6) AS ?vMs)
+    BIND (?vMs + ((?vMs * ?vMs) / (2 * ?mu * 9.81)) AS ?rawMinSafeDist)
+    BIND ((ROUND(?rawMinSafeDist * 100) / 100) AS ?minSafeDistMeters)
+
+    BIND ((?vis < 40.0 || ?mu < 0.35) AS ?isOutOfODD)
+    BIND ((?ttc < 2.0 || ?dist < ?rawMinSafeDist) AS ?kineticViolation)
+
+    BIND (
+        IF(?isOutOfODD && ?disagree = true, "OutOfODD_And_SensorDisagreement",
+           IF(?isOutOfODD, "OutOfODD_Only",
+              IF(?disagree = true, "SensorDisagreement_Only", "InODD")))
+        AS ?oddStatus
+    )
+
+    FILTER (?isOutOfODD || ?disagree = true || ?kineticViolation)
+}
+ORDER BY ?scene ?proposal

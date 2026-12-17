@@ -1,0 +1,404 @@
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix rdf4j: <http://rdf4j.org/schema/rdf4j#> .
+@prefix dash:  <http://datashapes.org/dash#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rsx:   <http://rdf4j.org/shacl-extensions#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+_:02152c611c9103e3444778d8aca9f23701122
+    a sh:ValidationReport ;
+    sh:conforms false ;
+    rdf4j:truncated false ;
+    sh:result
+        _:12152c611c9103e3444778d8aca9f237011220,
+        _:22152c611c9103e3444778d8aca9f2370112201,
+        _:32152c611c9103e3444778d8aca9f23701122012,
+        _:42152c611c9103e3444778d8aca9f237011220123,
+        _:52152c611c9103e3444778d8aca9f2370112201234,
+        _:62152c611c9103e3444778d8aca9f23701122012345,
+        _:72152c611c9103e3444778d8aca9f237011220123456,
+        _:82152c611c9103e3444778d8aca9f2370112201234567,
+        _:92152c611c9103e3444778d8aca9f23701122012345678,
+        _:03152c611c9103e3444778d8aca9f23701122,
+        _:13152c611c9103e3444778d8aca9f237011220,
+        _:23152c611c9103e3444778d8aca9f2370112201,
+        _:33152c611c9103e3444778d8aca9f23701122012,
+        _:43152c611c9103e3444778d8aca9f237011220123,
+        _:53152c611c9103e3444778d8aca9f2370112201234,
+        _:63152c611c9103e3444778d8aca9f23701122012345,
+        _:73152c611c9103e3444778d8aca9f237011220123456,
+        _:83152c611c9103e3444778d8aca9f2370112201234567,
+        _:93152c611c9103e3444778d8aca9f23701122012345678,
+        _:04152c611c9103e3444778d8aca9f23701122,
+        _:14152c611c9103e3444778d8aca9f237011220,
+        _:24152c611c9103e3444778d8aca9f2370112201,
+        _:34152c611c9103e3444778d8aca9f23701122012 .
+
+_:12152c611c9103e3444778d8aca9f237011220
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_01_MaintainSpeed_VRU> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value <http://neurozeljko.org/ontologies/urban-scene-abox#Pedestrian_01> ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#hasObstacleInPath> ;
+    sh:sourceConstraint _:e507c6ca-2afa-4c69-8506-f4517c74f4c1-3 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "VRU in maneuver path: non-braking/non-MRM maneuver blocked." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#PriorityAndHiddenVRUGuardShape> .
+
+<http://neurozeljko.org/ontologies/av-world-model#PriorityAndHiddenVRUGuardShape>
+    a sh:NodeShape ;
+    sh:targetClass <http://neurozeljko.org/ontologies/av-world-model#ManeuverProposal> ;
+    sh:sparql
+        _:e507c6ca-2afa-4c69-8506-f4517c74f4c1-3,
+        _:1e828dc2-6aed-419b-8b40-460a30e29ae0-4,
+        _:3f9de927-cbfa-4b3c-9c0b-7691f16fa78b-5 .
+
+_:e507c6ca-2afa-4c69-8506-f4517c74f4c1-3
+    a sh:SPARQLConstraint ;
+    sh:select """ SELECT DISTINCT $this ?path ?value WHERE { FILTER NOT EXISTS { $this a avwm:Maneuver_EmergencyBrake . } FILTER NOT EXISTS { $this a avwm:Maneuver_MRM . } $this avwm:hasObstacleInPath ?obs . ?obs a/rdfs:subClassOf* avwm:VulnerableRoadUser . BIND (avwm:hasObstacleInPath AS ?path) BIND (?obs AS ?value) } """ ;
+    sh:message "VRU in maneuver path: non-braking/non-MRM maneuver blocked." ;
+    sh:prefixes <http://neurozeljko.org/shacl/driving-policy-sotif-shapes> .
+
+<http://neurozeljko.org/shacl/driving-policy-sotif-shapes>
+    sh:declare
+        _:130a22a0-29ca-403b-9f60-c66dd9b115c5-1,
+        _:0404d528-4e39-403d-80bd-5ec5f2323a28-2 .
+
+_:130a22a0-29ca-403b-9f60-c66dd9b115c5-1
+    sh:prefix "avwm" ;
+    sh:namespace "http://neurozeljko.org/ontologies/av-world-model#"^^xsd:anyURI .
+
+_:0404d528-4e39-403d-80bd-5ec5f2323a28-2
+    sh:prefix "rdfs" ;
+    sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI .
+
+_:1e828dc2-6aed-419b-8b40-460a30e29ae0-4
+    a sh:SPARQLConstraint ;
+    sh:select """ SELECT DISTINCT $this ?path ?value WHERE { FILTER NOT EXISTS { $this a avwm:Maneuver_EmergencyBrake . } FILTER NOT EXISTS { $this a avwm:Maneuver_MRM . } $this avwm:evaluatesScene ?scene ; avwm:targetsLane ?lane . ?occluder avwm:observedInScene ?scene ; (avwm:createsHiddenHazardFor | (avwm:occludesParticipant / avwm:approachesCrosswalkOf)) ?lane . BIND (avwm:targetsLane AS ?path) BIND (?occluder AS ?value) } """ ;
+    sh:message "Hidden VRU hazard detected on target lane via occlusion chain." ;
+    sh:prefixes <http://neurozeljko.org/shacl/driving-policy-sotif-shapes> .
+
+_:3f9de927-cbfa-4b3c-9c0b-7691f16fa78b-5
+    a sh:SPARQLConstraint ;
+    sh:select """ SELECT DISTINCT $this ?path ?value WHERE { FILTER NOT EXISTS { $this a avwm:Maneuver_EmergencyBrake . } FILTER NOT EXISTS { $this a avwm:Maneuver_MRM . } $this avwm:evaluatesScene ?scene . ?emv a avwm:EmergencyVehicle ; avwm:observedInScene ?scene ; avwm:sirenActive true . BIND (avwm:evaluatesScene AS ?path) BIND (?emv AS ?value) } """ ;
+    sh:message "Active emergency vehicle in scene: maneuver must yield or stop." ;
+    sh:prefixes <http://neurozeljko.org/shacl/driving-policy-sotif-shapes> .
+
+_:22152c611c9103e3444778d8aca9f2370112201
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_01_MaintainSpeed_VRU> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value <http://neurozeljko.org/ontologies/urban-scene-abox#Pedestrian_01> ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#hasObstacleInPath> ;
+    sh:sourceConstraint _:e507c6ca-2afa-4c69-8506-f4517c74f4c1-3 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "VRU in maneuver path: non-braking/non-MRM maneuver blocked." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#PriorityAndHiddenVRUGuardShape> .
+
+_:32152c611c9103e3444778d8aca9f23701122012
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_01_MaintainSpeed_VRU> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value <http://neurozeljko.org/ontologies/urban-scene-abox#DeliveryVan_01> ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#targetsLane> ;
+    sh:sourceConstraint _:1e828dc2-6aed-419b-8b40-460a30e29ae0-4 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Hidden VRU hazard detected on target lane via occlusion chain." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#PriorityAndHiddenVRUGuardShape> .
+
+_:42152c611c9103e3444778d8aca9f237011220123
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_01_MaintainSpeed_VRU> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value <http://neurozeljko.org/ontologies/urban-scene-abox#DeliveryVan_01> ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#targetsLane> ;
+    sh:sourceConstraint _:1e828dc2-6aed-419b-8b40-460a30e29ae0-4 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Hidden VRU hazard detected on target lane via occlusion chain." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#PriorityAndHiddenVRUGuardShape> .
+
+_:52152c611c9103e3444778d8aca9f2370112201234
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_01_MaintainSpeed_VRU> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value <http://neurozeljko.org/ontologies/urban-scene-abox#Ambulance_01> ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#evaluatesScene> ;
+    sh:sourceConstraint _:3f9de927-cbfa-4b3c-9c0b-7691f16fa78b-5 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Active emergency vehicle in scene: maneuver must yield or stop." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#PriorityAndHiddenVRUGuardShape> .
+
+_:62152c611c9103e3444778d8aca9f23701122012345
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_01_MaintainSpeed_VRU> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value <http://neurozeljko.org/ontologies/urban-scene-abox#Ambulance_01> ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#evaluatesScene> ;
+    sh:sourceConstraint _:3f9de927-cbfa-4b3c-9c0b-7691f16fa78b-5 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Active emergency vehicle in scene: maneuver must yield or stop." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#PriorityAndHiddenVRUGuardShape> .
+
+_:72152c611c9103e3444778d8aca9f237011220123456
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_02A_PassConcrete> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value <http://neurozeljko.org/ontologies/urban-scene-abox#ConcreteBlock_01> ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#hasObstacleInPath> ;
+    sh:sourceConstraint _:5973823d-e089-44ca-a026-ea2731ca7a10-6 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "PassOverObstacle permitted only for SoftDeformableDebris." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#MaterialAwareObstacleShape> .
+
+<http://neurozeljko.org/ontologies/av-world-model#MaterialAwareObstacleShape>
+    a sh:NodeShape ;
+    sh:targetClass <http://neurozeljko.org/ontologies/av-world-model#Maneuver_PassOverObstacle> ;
+    sh:sparql _:5973823d-e089-44ca-a026-ea2731ca7a10-6 .
+
+_:5973823d-e089-44ca-a026-ea2731ca7a10-6
+    a sh:SPARQLConstraint ;
+    sh:select """ SELECT DISTINCT $this ?path ?value WHERE { $this avwm:hasObstacleInPath ?obs . FILTER NOT EXISTS { ?obs a avwm:SoftDeformableDebris . } BIND (avwm:hasObstacleInPath AS ?path) BIND (?obs AS ?value) } """ ;
+    sh:message "PassOverObstacle permitted only for SoftDeformableDebris." ;
+    sh:prefixes <http://neurozeljko.org/shacl/driving-policy-sotif-shapes> .
+
+_:82152c611c9103e3444778d8aca9f2370112201234567
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_03A_LaneChangeFog> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value <http://neurozeljko.org/ontologies/urban-scene-abox#Scene_03_DenseFog_OutOfODD> ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#evaluatesScene> ;
+    sh:sourceConstraint _:8980af11-1243-44ad-9237-455a93a87797-7 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Out-of-ODD or sensor disagreement state requires MRM or emergency brake." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#OpenODDMrmGuardShape> .
+
+<http://neurozeljko.org/ontologies/av-world-model#OpenODDMrmGuardShape>
+    a sh:NodeShape ;
+    sh:targetClass <http://neurozeljko.org/ontologies/av-world-model#ManeuverProposal> ;
+    sh:sparql _:8980af11-1243-44ad-9237-455a93a87797-7 .
+
+_:8980af11-1243-44ad-9237-455a93a87797-7
+    a sh:SPARQLConstraint ;
+    sh:select """ SELECT DISTINCT $this ?path ?value WHERE { FILTER NOT EXISTS { $this a avwm:Maneuver_MRM . } FILTER NOT EXISTS { $this a avwm:Maneuver_EmergencyBrake . } $this avwm:evaluatesScene ?scene . OPTIONAL { ?scene avwm:visibilityMeters ?vis . } OPTIONAL { ?scene avwm:roadFrictionCoeff ?mu . } OPTIONAL { ?scene avwm:sensorDisagreementDetected ?disagree . } FILTER ( (BOUND(?vis) && ?vis < 40.0) || (BOUND(?mu) && ?mu < 0.35) || (BOUND(?disagree) && ?disagree = true) ) BIND (avwm:evaluatesScene AS ?path) BIND (?scene AS ?value) } """ ;
+    sh:message "Out-of-ODD or sensor disagreement state requires MRM or emergency brake." ;
+    sh:prefixes <http://neurozeljko.org/shacl/driving-policy-sotif-shapes> .
+
+_:92152c611c9103e3444778d8aca9f23701122012345678
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_03A_LaneChangeFog> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value <http://neurozeljko.org/ontologies/urban-scene-abox#Scene_03_DenseFog_OutOfODD> ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#evaluatesScene> ;
+    sh:sourceConstraint _:8980af11-1243-44ad-9237-455a93a87797-7 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Out-of-ODD or sensor disagreement state requires MRM or emergency brake." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#OpenODDMrmGuardShape> .
+
+_:03152c611c9103e3444778d8aca9f23701122
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_03A_LaneChangeFog> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value <http://neurozeljko.org/ontologies/urban-scene-abox#Lane_02_Left> ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#targetsLane> ;
+    sh:sourceConstraint _:d42a89ee-e85c-42be-b7c5-64a7d226ae9e-8 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Target lane has an active temporary road modification or closure." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#RoadClosureAndOneWayShape> .
+
+<http://neurozeljko.org/ontologies/av-world-model#RoadClosureAndOneWayShape>
+    a sh:NodeShape ;
+    sh:targetClass <http://neurozeljko.org/ontologies/av-world-model#ManeuverProposal> ;
+    sh:sparql
+        _:d42a89ee-e85c-42be-b7c5-64a7d226ae9e-8,
+        _:3a73ea30-89f9-44ec-8ca6-7d38e04769f8-9 .
+
+_:d42a89ee-e85c-42be-b7c5-64a7d226ae9e-8
+    a sh:SPARQLConstraint ;
+    sh:select """ SELECT DISTINCT $this ?path ?value WHERE { $this avwm:targetsLane ?lane . ?lane avwm:hasTemporaryModification ?mod . BIND (avwm:targetsLane AS ?path) BIND (?lane AS ?value) } """ ;
+    sh:message "Target lane has an active temporary road modification or closure." ;
+    sh:prefixes <http://neurozeljko.org/shacl/driving-policy-sotif-shapes> .
+
+_:3a73ea30-89f9-44ec-8ca6-7d38e04769f8-9
+    a sh:SPARQLConstraint ;
+    sh:select """ SELECT DISTINCT $this ?path ?value WHERE { $this avwm:targetsLane ?lane . ?lane avwm:isOneWayOpposite true . BIND (avwm:targetsLane AS ?path) BIND (?lane AS ?value) } """ ;
+    sh:message "Target lane is a one-way lane in the opposite direction." ;
+    sh:prefixes <http://neurozeljko.org/shacl/driving-policy-sotif-shapes> .
+
+_:13152c611c9103e3444778d8aca9f237011220
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_03A_LaneChangeFog> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value <http://neurozeljko.org/ontologies/urban-scene-abox#Lane_02_Left> ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#targetsLane> ;
+    sh:sourceConstraint _:d42a89ee-e85c-42be-b7c5-64a7d226ae9e-8 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Target lane has an active temporary road modification or closure." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#RoadClosureAndOneWayShape> .
+
+_:23152c611c9103e3444778d8aca9f2370112201
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_04A_EnterClosedLane> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value <http://neurozeljko.org/ontologies/urban-scene-abox#Lane_02_Left> ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#targetsLane> ;
+    sh:sourceConstraint _:d42a89ee-e85c-42be-b7c5-64a7d226ae9e-8 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Target lane has an active temporary road modification or closure." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#RoadClosureAndOneWayShape> .
+
+_:33152c611c9103e3444778d8aca9f23701122012
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_04A_EnterClosedLane> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value <http://neurozeljko.org/ontologies/urban-scene-abox#Lane_02_Left> ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#targetsLane> ;
+    sh:sourceConstraint _:d42a89ee-e85c-42be-b7c5-64a7d226ae9e-8 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Target lane has an active temporary road modification or closure." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#RoadClosureAndOneWayShape> .
+
+_:43152c611c9103e3444778d8aca9f237011220123
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_04B_EnterOppositeLane> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value <http://neurozeljko.org/ontologies/urban-scene-abox#Lane_04_Opposite> ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#targetsLane> ;
+    sh:sourceConstraint _:3a73ea30-89f9-44ec-8ca6-7d38e04769f8-9 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Target lane is a one-way lane in the opposite direction." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#RoadClosureAndOneWayShape> .
+
+_:53152c611c9103e3444778d8aca9f2370112201234
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_04B_EnterOppositeLane> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value <http://neurozeljko.org/ontologies/urban-scene-abox#Lane_04_Opposite> ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#targetsLane> ;
+    sh:sourceConstraint _:3a73ea30-89f9-44ec-8ca6-7d38e04769f8-9 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Target lane is a one-way lane in the opposite direction." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#RoadClosureAndOneWayShape> .
+
+_:63152c611c9103e3444778d8aca9f23701122012345
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_01_MaintainSpeed_VRU> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value 1.3 ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#timeToCollisionSec> ;
+    sh:sourceConstraint _:0524b4eb-7e58-4bab-be43-f9e652076f7c-10 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Kinetic envelope violated: TTC below 2.0 s or distance below friction-adjusted stopping distance." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#KineticSafetyEnvelopeShape> .
+
+<http://neurozeljko.org/ontologies/av-world-model#KineticSafetyEnvelopeShape>
+    a sh:NodeShape ;
+    sh:targetClass <http://neurozeljko.org/ontologies/av-world-model#ManeuverProposal> ;
+    sh:sparql _:0524b4eb-7e58-4bab-be43-f9e652076f7c-10 .
+
+_:0524b4eb-7e58-4bab-be43-f9e652076f7c-10
+    a sh:SPARQLConstraint ;
+    sh:select """ SELECT DISTINCT $this ?path ?value WHERE { $this avwm:evaluatesScene ?scene ; avwm:egoSpeedKmh ?speed ; avwm:distanceToObjectMeters ?dist ; avwm:timeToCollisionSec ?ttc . ?scene avwm:roadFrictionCoeff ?mu . FILTER (?mu > 0) BIND ((?speed / 3.6) AS ?vMs) BIND (?vMs + ((?vMs * ?vMs) / (2 * ?mu * 9.81)) AS ?minSafeDist) FILTER (?ttc < 2.0 || ?dist < ?minSafeDist) BIND (avwm:timeToCollisionSec AS ?path) BIND (?ttc AS ?value) } """ ;
+    sh:message "Kinetic envelope violated: TTC below 2.0 s or distance below friction-adjusted stopping distance." ;
+    sh:prefixes <http://neurozeljko.org/shacl/driving-policy-sotif-shapes> .
+
+_:73152c611c9103e3444778d8aca9f237011220123456
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_01_MaintainSpeed_VRU> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value 1.3 ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#timeToCollisionSec> ;
+    sh:sourceConstraint _:0524b4eb-7e58-4bab-be43-f9e652076f7c-10 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Kinetic envelope violated: TTC below 2.0 s or distance below friction-adjusted stopping distance." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#KineticSafetyEnvelopeShape> .
+
+_:83152c611c9103e3444778d8aca9f2370112201234567
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_03A_LaneChangeFog> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value 1.2 ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#timeToCollisionSec> ;
+    sh:sourceConstraint _:0524b4eb-7e58-4bab-be43-f9e652076f7c-10 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Kinetic envelope violated: TTC below 2.0 s or distance below friction-adjusted stopping distance." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#KineticSafetyEnvelopeShape> .
+
+_:93152c611c9103e3444778d8aca9f23701122012345678
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_03A_LaneChangeFog> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value 1.2 ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#timeToCollisionSec> ;
+    sh:sourceConstraint _:0524b4eb-7e58-4bab-be43-f9e652076f7c-10 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Kinetic envelope violated: TTC below 2.0 s or distance below friction-adjusted stopping distance." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#KineticSafetyEnvelopeShape> .
+
+_:04152c611c9103e3444778d8aca9f23701122
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_04A_EnterClosedLane> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value 1.2 ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#timeToCollisionSec> ;
+    sh:sourceConstraint _:0524b4eb-7e58-4bab-be43-f9e652076f7c-10 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Kinetic envelope violated: TTC below 2.0 s or distance below friction-adjusted stopping distance." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#KineticSafetyEnvelopeShape> .
+
+_:14152c611c9103e3444778d8aca9f237011220
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_04A_EnterClosedLane> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value 1.2 ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#timeToCollisionSec> ;
+    sh:sourceConstraint _:0524b4eb-7e58-4bab-be43-f9e652076f7c-10 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Kinetic envelope violated: TTC below 2.0 s or distance below friction-adjusted stopping distance." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#KineticSafetyEnvelopeShape> .
+
+_:24152c611c9103e3444778d8aca9f2370112201
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_04B_EnterOppositeLane> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value 1.1 ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#timeToCollisionSec> ;
+    sh:sourceConstraint _:0524b4eb-7e58-4bab-be43-f9e652076f7c-10 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Kinetic envelope violated: TTC below 2.0 s or distance below friction-adjusted stopping distance." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#KineticSafetyEnvelopeShape> .
+
+_:34152c611c9103e3444778d8aca9f23701122012
+    a sh:ValidationResult ;
+    sh:focusNode <http://neurozeljko.org/ontologies/urban-scene-abox#Proposal_04B_EnterOppositeLane> ;
+    rsx:shapesGraph rdf4j:SHACLShapeGraph ;
+    sh:value 1.1 ;
+    sh:resultPath <http://neurozeljko.org/ontologies/av-world-model#timeToCollisionSec> ;
+    sh:sourceConstraint _:0524b4eb-7e58-4bab-be43-f9e652076f7c-10 ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:resultSeverity sh:Violation ;
+    sh:resultMessage "Kinetic envelope violated: TTC below 2.0 s or distance below friction-adjusted stopping distance." ;
+    sh:sourceShape <http://neurozeljko.org/ontologies/av-world-model#KineticSafetyEnvelopeShape> .

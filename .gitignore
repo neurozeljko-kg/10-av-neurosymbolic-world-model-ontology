@@ -1,0 +1,5 @@
+.DS_Store
+._*
+*.properties
+catalog-v001.xml
+*.log

@@ -1,0 +1,37 @@
+PREFIX avwm:  <http://neurozeljko.org/ontologies/av-world-model#>
+PREFIX scene: <http://neurozeljko.org/ontologies/urban-scene-abox#>
+
+SELECT ?scene ?proposal ?targetLane ?issueCategory ?detail ?decision
+       (GROUP_CONCAT(DISTINCT ?reach; separator=", ") AS ?reachableLanes)
+WHERE {
+    ?proposal avwm:evaluatesScene ?scene ;
+              avwm:targetsLane ?targetLane ;
+              avwm:hasManeuverDecision ?decision .
+
+    {
+        ?proposal a avwm:Maneuver_PassOverObstacle ;
+                  avwm:hasObstacleInPath ?obs .
+        ?obs a ?obsClass .
+        FILTER (?obsClass IN (avwm:RigidHighMassObstacle, avwm:SoftDeformableDebris))
+        BIND ("MaterialAwareObstacle" AS ?issueCategory)
+        BIND (?obsClass AS ?detail)
+    }
+    UNION
+    {
+        ?targetLane avwm:hasTemporaryModification ?mod .
+        BIND ("TemporaryLaneClosure" AS ?issueCategory)
+        BIND (?mod AS ?detail)
+    }
+    UNION
+    {
+        ?targetLane avwm:isOneWayOpposite true .
+        BIND ("OneWayOppositeViolation" AS ?issueCategory)
+        BIND (?targetLane AS ?detail)
+    }
+
+    OPTIONAL {
+        ?targetLane avwm:connectsToLane+ ?reach .
+    }
+}
+GROUP BY ?scene ?proposal ?targetLane ?issueCategory ?detail ?decision
+ORDER BY ?scene ?proposal ?issueCategory

@@ -1,0 +1,25 @@
+PREFIX avwm:  <http://neurozeljko.org/ontologies/av-world-model#>
+PREFIX scene: <http://neurozeljko.org/ontologies/urban-scene-abox#>
+
+SELECT ?subject ?predicate ?object ?confidence ?status ?auditFlag
+       (GROUP_CONCAT(DISTINCT ?modality; separator=", ") AS ?modalities)
+       (COUNT(DISTINCT ?modality) AS ?modalityCount)
+WHERE {
+    ?subject ?predicate ?object .
+
+    << ?subject ?predicate ?object >>
+        avwm:detectedByModality ?modality ;
+        avwm:detectionConfidence ?confidence ;
+        avwm:hasVerificationStatus ?status .
+
+    BIND (
+        IF(?status = avwm:Status_AgentHypothesized || ?confidence < 0.75,
+           "LowConfidence_RequiresReview",
+           IF(?status = avwm:Status_EngineeringVerified,
+              "Verified_HighAssurance",
+              "SensorFused_Accepted"))
+        AS ?auditFlag
+    )
+}
+GROUP BY ?subject ?predicate ?object ?confidence ?status ?auditFlag
+ORDER BY ?confidence ?subject ?predicate

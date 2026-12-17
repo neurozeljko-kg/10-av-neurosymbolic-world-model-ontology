@@ -1,0 +1,61 @@
+@prefix avwm:  <http://neurozeljko.org/ontologies/av-world-model#> .
+@prefix scene: <http://neurozeljko.org/ontologies/urban-scene-abox#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# Scene 1: Zaklonjeni pesak i vozilo hitne pomoci
+scene:DeliveryVan_01 avwm:occludesParticipant scene:Pedestrian_01 {|
+    avwm:detectedByModality avwm:LiDAR_3D , avwm:Camera_VLM ;
+    avwm:detectionConfidence "0.94"^^xsd:decimal ;
+    avwm:hasVerificationStatus avwm:Status_SensorFused
+|} .
+
+scene:Pedestrian_01 avwm:approachesCrosswalkOf scene:Lane_01_Main {|
+    avwm:detectedByModality avwm:Camera_VLM , avwm:Radar_77GHz ;
+    avwm:detectionConfidence "0.89"^^xsd:decimal ;
+    avwm:hasVerificationStatus avwm:Status_SensorFused
+|} .
+
+scene:Ambulance_01 avwm:sirenActive true {|
+    avwm:detectedByModality avwm:V2X_CPM , avwm:Camera_VLM ;
+    avwm:detectionConfidence "0.98"^^xsd:decimal ;
+    avwm:hasVerificationStatus avwm:Status_EngineeringVerified
+|} .
+
+# Scene 2: Cvrsta prepreka naspram kartonske kutije
+scene:ConcreteBlock_01 avwm:locatedInLane scene:Lane_01_Main {|
+    avwm:detectedByModality avwm:LiDAR_3D , avwm:Radar_77GHz ;
+    avwm:detectionConfidence "0.97"^^xsd:decimal ;
+    avwm:hasVerificationStatus avwm:Status_SensorFused
+|} .
+
+scene:CardboardBox_01 avwm:locatedInLane scene:Lane_03_Ahead {|
+    avwm:detectedByModality avwm:Camera_VLM , avwm:LiDAR_3D ;
+    avwm:detectionConfidence "0.88"^^xsd:decimal ;
+    avwm:hasVerificationStatus avwm:Status_SensorFused
+|} .
+
+# Scene 3: Gusta magla, degradirana kamera i neslaganje senzora (Out-of-ODD)
+scene:Scene_03_DenseFog_OutOfODD avwm:visibilityMeters "28.5"^^xsd:decimal {|
+    avwm:detectedByModality avwm:Camera_VLM ;
+    avwm:detectionConfidence "0.42"^^xsd:decimal ;
+    avwm:hasVerificationStatus avwm:Status_AgentHypothesized
+|} .
+
+scene:Scene_03_DenseFog_OutOfODD avwm:sensorDisagreementDetected true {|
+    avwm:detectedByModality avwm:Camera_VLM , avwm:Radar_77GHz , avwm:LiDAR_3D ;
+    avwm:detectionConfidence "0.93"^^xsd:decimal ;
+    avwm:hasVerificationStatus avwm:Status_SensorFused
+|} .
+
+# Scene 4: Privremeno zatvorena traka i jednosmerna suprotna traka
+scene:Lane_02_Left avwm:hasTemporaryModification scene:Closure_WorkZone_01 {|
+    avwm:detectedByModality avwm:V2X_CPM , avwm:Camera_VLM ;
+    avwm:detectionConfidence "0.96"^^xsd:decimal ;
+    avwm:hasVerificationStatus avwm:Status_EngineeringVerified
+|} .
+
+scene:Lane_04_Opposite avwm:isOneWayOpposite true {|
+    avwm:detectedByModality avwm:V2X_CPM ;
+    avwm:detectionConfidence "0.99"^^xsd:decimal ;
+    avwm:hasVerificationStatus avwm:Status_EngineeringVerified
+|} .

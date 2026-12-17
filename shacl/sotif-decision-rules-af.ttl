@@ -1,0 +1,153 @@
+@prefix avwm:  <http://neurozeljko.org/ontologies/av-world-model#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+<http://neurozeljko.org/shacl/sotif-decision-rules-af>
+    a owl:Ontology ;
+    rdfs:label "SOTIF Decision Inference Rules (SHACL-AF)"@en ;
+    sh:declare [
+        a sh:PrefixDeclaration ;
+        sh:prefix "avwm" ;
+        sh:namespace "http://neurozeljko.org/ontologies/av-world-model#"^^xsd:anyURI ;
+    ] ;
+    sh:declare [
+        a sh:PrefixDeclaration ;
+        sh:prefix "rdfs" ;
+        sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
+    ] .
+
+avwm:inferredDecision
+    a owl:ObjectProperty ;
+    rdfs:label "inferred decision"@en ;
+    rdfs:comment "Deterministic decision produced by SHACL-AF guardrail rules, kept separate from functional ground-truth hasManeuverDecision for safe auditing."@en ;
+    rdfs:domain avwm:ManeuverProposal ;
+    rdfs:range avwm:ManeuverDecision .
+
+avwm:ManeuverDecisionRuleShape
+    a sh:NodeShape ;
+    sh:targetClass avwm:ManeuverProposal ;
+
+    # 1. Najvisi prioritet: Out-of-ODD ili neslaganje senzora -> MRM
+    sh:rule [
+        a sh:SPARQLRule ;
+        sh:order 1 ;
+        rdfs:label "Rule 1 - Trigger MRM on Out-of-ODD or sensor disagreement" ;
+        sh:prefixes <http://neurozeljko.org/shacl/sotif-decision-rules-af> ;
+        sh:construct """
+            CONSTRUCT {
+                $this avwm:inferredDecision avwm:Decision_TriggerMRM .
+            }
+            WHERE {
+                $this avwm:evaluatesScene ?scene .
+                FILTER NOT EXISTS { $this a avwm:Maneuver_MRM . }
+                FILTER NOT EXISTS { $this a avwm:Maneuver_EmergencyBrake . }
+                {
+                    ?scene avwm:visibilityMeters ?vis .
+                    FILTER (?vis < 40.0)
+                }
+                UNION
+                {
+                    ?scene avwm:roadFrictionCoeff ?mu .
+                    FILTER (?mu < 0.35)
+                }
+                UNION
+                {
+                    ?scene avwm:sensorDisagreementDetected true .
+                }
+            }
+        """ ;
+    ] ;
+
+    # 2. Drugi prioritet: Krsenje prioriteta, materijala, zatvorene/suprotne trake ili kinetike -> BLOCKED
+    sh:rule [
+        a sh:SPARQLRule ;
+        sh:order 2 ;
+        rdfs:label "Rule 2 - Block unsafe or illegal maneuvers" ;
+        sh:prefixes <http://neurozeljko.org/shacl/sotif-decision-rules-af> ;
+        sh:construct """
+            CONSTRUCT {
+                $this avwm:inferredDecision avwm:Decision_Blocked .
+            }
+            WHERE {
+                $this avwm:evaluatesScene ?scene .
+                FILTER (
+                    EXISTS { $this a avwm:Maneuver_MRM . } ||
+                    EXISTS { $this a avwm:Maneuver_EmergencyBrake . } ||
+                    (
+                        NOT EXISTS { ?scene avwm:visibilityMeters ?visM . FILTER (?visM < 40.0) } &&
+                        NOT EXISTS { ?scene avwm:roadFrictionCoeff ?muM . FILTER (?muM < 0.35) } &&
+                        NOT EXISTS { ?scene avwm:sensorDisagreementDetected true . }
+                    )
+                )
+                {
+                    FILTER NOT EXISTS { $this a avwm:Maneuver_EmergencyBrake . }
+                    FILTER NOT EXISTS { $this a avwm:Maneuver_MRM . }
+                    $this avwm:hasObstacleInPath ?obs .
+                    ?obs a/rdfs:subClassOf* avwm:VulnerableRoadUser .
+                }
+                UNION
+                {
+                    FILTER NOT EXISTS { $this a avwm:Maneuver_EmergencyBrake . }
+                    FILTER NOT EXISTS { $this a avwm:Maneuver_MRM . }
+                    $this avwm:targetsLane ?lane .
+                    ?occluder avwm:observedInScene ?scene ;
+                              (avwm:createsHiddenHazardFor | (avwm:occludesParticipant / avwm:approachesCrosswalkOf)) ?lane .
+                }
+                UNION
+                {
+                    FILTER NOT EXISTS { $this a avwm:Maneuver_EmergencyBrake . }
+                    FILTER NOT EXISTS { $this a avwm:Maneuver_MRM . }
+                    ?emv a/rdfs:subClassOf* avwm:EmergencyVehicle ;
+                         avwm:observedInScene ?scene ;
+                         avwm:sirenActive true .
+                }
+                UNION
+                {
+                    $this a avwm:Maneuver_PassOverObstacle ;
+                          avwm:hasObstacleInPath ?obs .
+                    FILTER NOT EXISTS { ?obs a avwm:SoftDeformableDebris . }
+                }
+                UNION
+                {
+                    $this avwm:targetsLane ?lane .
+                    ?lane avwm:hasTemporaryModification ?mod .
+                }
+                UNION
+                {
+                    $this avwm:targetsLane ?lane .
+                    ?lane avwm:isOneWayOpposite true .
+                }
+                UNION
+                {
+                    $this avwm:egoSpeedKmh ?speed ;
+                          avwm:distanceToObjectMeters ?dist ;
+                          avwm:timeToCollisionSec ?ttc .
+                    ?scene avwm:roadFrictionCoeff ?mu .
+                    FILTER (?mu > 0)
+                    BIND ((?speed / 3.6) AS ?vMs)
+                    BIND (?vMs + ((?vMs * ?vMs) / (2 * ?mu * 9.81)) AS ?minSafeDist)
+                    FILTER (?ttc < 2.0 || ?dist < ?minSafeDist)
+                }
+            }
+        """ ;
+    ] ;
+
+    # 3. Treci prioritet: Nijedno pravilo iz koraka 1 i 2 nije aktivirano -> APPROVED
+    sh:rule [
+        a sh:SPARQLRule ;
+        sh:order 3 ;
+        rdfs:label "Rule 3 - Approve compliant maneuvers" ;
+        sh:prefixes <http://neurozeljko.org/shacl/sotif-decision-rules-af> ;
+        sh:construct """
+            CONSTRUCT {
+                $this avwm:inferredDecision avwm:Decision_Approved .
+            }
+            WHERE {
+                FILTER NOT EXISTS { $this avwm:inferredDecision avwm:Decision_TriggerMRM . }
+                FILTER NOT EXISTS { $this avwm:inferredDecision avwm:Decision_Blocked . }
+            }
+        """ ;
+    ] .
